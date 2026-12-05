@@ -65,7 +65,7 @@ trait Operations
     }
 
     /**
-     * Price history of any item ID. Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first and l…
+     * Price history of any item ID. Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part…
      *
      * `GET /history`
      *
@@ -142,7 +142,7 @@ trait Operations
      * `POST /products`
      *
      * @param array{product: string, marketplace?: string, target_price?: int|float, interval_minutes?: int, wait?: bool} $params
-     *   - product (required): item ID (17835006350) or Walmart product link
+     *   - product (required): item ID (17835006350) or Walmart product link.
      *   - marketplace: Always com (walmart.com). A product link sets it on its own.
      *   - target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
      *   - interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with…
@@ -166,7 +166,7 @@ trait Operations
      *   - target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
      *   - interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with…
      *   - alert_on_drop: Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
-     *   - paused: Stop checking (and charging) for now; false resumes
+     *   - paused: Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
      */
     public function updateProduct(array $params, ?RequestOptions $options = null): JsonResponse
     {
